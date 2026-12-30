@@ -76,6 +76,38 @@ class SchemaorgObjectShared:
     def add_identifier(self):
         pass
 
+    @staticmethod
+    def _format_identifier(identifier):
+        id_type = identifier.get("type")
+        value = identifier.get("value")
+        if value is None:
+            return None
+        if id_type == "doi":
+            return f"https://doi.org/{value}"
+        if id_type in ("swh", "other"):
+            return value
+        return None
+
+    def _add_identifiers_from_cff(self):
+        formatted_identifiers = []
+        has_doi_in_identifiers = False
+        for identifier in self.cffobj.get("identifiers", []):
+            if identifier.get("type") == "doi":
+                has_doi_in_identifiers = True
+            formatted = self._format_identifier(identifier)
+            if formatted is not None and formatted not in formatted_identifiers:
+                formatted_identifiers.append(formatted)
+        doi = self.cffobj.get("doi")
+        if not has_doi_in_identifiers and doi is not None:
+            doi_url = f"https://doi.org/{doi}"
+            if doi_url not in formatted_identifiers:
+                formatted_identifiers.append(doi_url)
+        if len(formatted_identifiers) == 1:
+            self.identifier = formatted_identifiers[0]
+        elif len(formatted_identifiers) > 1:
+            self.identifier = formatted_identifiers
+        return self
+
     def add_keywords(self):
         if "keywords" in self.cffobj.keys():
             self.keywords = self.cffobj["keywords"]

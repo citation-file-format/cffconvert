@@ -35,15 +35,7 @@ class SchemaorgObject(Shared):
         return self
 
     def add_identifier(self):
-        if "doi" in self.cffobj.keys():
-            self.identifier = f"https://doi.org/{self.cffobj['doi']}"
-        if "identifiers" in self.cffobj.keys():
-            identifiers = self.cffobj["identifiers"]
-            for identifier in identifiers:
-                if identifier["type"] == "doi":
-                    self.identifier = f"https://doi.org/{identifier['value']}"
-                    break
-        return self
+        return self._add_identifiers_from_cff()
 
     def add_type(self):
         typ = self.cffobj.get("type", "")

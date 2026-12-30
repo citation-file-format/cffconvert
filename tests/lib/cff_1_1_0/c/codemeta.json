@@ -23,7 +23,10 @@
   ],
   "codeRepository": "https://github.com/citation-file-format/cffconvert",
   "datePublished": "2018-01-16",
-  "identifier": "https://doi.org/10.5281/zenodo.1162057",
+  "identifier": [
+    "https://doi.org/10.5281/zenodo.1162057",
+    "https://doi.org/10.0000/FIXME"
+  ],
   "keywords": [
     "citation",
     "bibliography",

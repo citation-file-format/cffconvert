@@ -60,7 +60,10 @@ class TestCodemetaObject(Contract):
         assert codemeta_object().add_description().description is None
 
     def test_identifier(self):
-        assert codemeta_object().add_identifier().identifier == "https://doi.org/10.5281/zenodo.1162057"
+        assert codemeta_object().add_identifier().identifier == [
+            "https://doi.org/10.5281/zenodo.1162057",
+            "https://doi.org/10.0000/FIXME"
+        ]
 
     def test_keywords(self):
         assert codemeta_object().add_keywords().keywords == ["citation", "bibliography", "cff", "CITATION.cff"]
